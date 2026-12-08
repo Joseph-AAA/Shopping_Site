@@ -1,12 +1,26 @@
 
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import StarIcon from "../../assets/icons/StarIcon";
 import "./ProductCard.css";
 import { useCart } from "../Context/CartContext";
+import { useAuth } from "../Context/AuthContext";
 
 const ProductCard = ({ product }) => {
 
     const { addToCart } = useCart();
+    const { auth } = useAuth();
+    const navigate = useNavigate();
+
+    const handleAddToCart = () => {
+        // Only logged-in users can add to cart
+        if (!auth.isAuthenticated) {
+            navigate("/signup");
+            return;
+        }
+
+        addToCart(product);
+    };
 
     return (
         <article>
@@ -35,7 +49,7 @@ const ProductCard = ({ product }) => {
                     </span>
 
                     <button
-                        onClick={() => addToCart(product)}
+                        onClick={handleAddToCart}
                         className="add-btn"
                     >
                         Add to cart

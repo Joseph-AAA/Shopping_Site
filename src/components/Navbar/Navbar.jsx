@@ -53,7 +53,7 @@ const Navbar = () => {
                             <CartIcon />
 
                             <span className="cart-count">
-                                {cartCount}
+                                {auth.isAuthenticated ? cartCount : 0}
                             </span>
                        </Link>
 

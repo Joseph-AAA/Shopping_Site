@@ -5,28 +5,46 @@ import {
     useEffect,
     useState
 } from "react";
+import { useAuth } from "./AuthContext";
 
 const CartContext = createContext(null);
 
 export const CartProvider = ({ children }) => {
 
-    const clearCart = () => {
-        setCartItems([]);
-    };
+    const { auth } = useAuth();
+    const userEmail = auth.isAuthenticated ? auth.email : "";
 
-    const [cartItems, setCartItems] = useState(() => {
+    // Each user has their own cart: { [email]: items }
+    const [carts, setCarts] = useState(() => {
         try {
-            const savedItems = localStorage.getItem("cart");
-            return savedItems ? JSON.parse(savedItems) : [];
+            const savedCarts = localStorage.getItem("carts");
+            return savedCarts ? JSON.parse(savedCarts) : {};
         } catch {
-            return [];
+            return {};
         }
     });
 
-    // Save cart data whenever cartItems changes
+    // Cart of the logged-in user (empty if not logged in)
+    const cartItems = carts[userEmail] || [];
+
+    // Update only the logged-in user's cart
+    const setCartItems = (updateItems) => {
+        if (!userEmail) return;
+
+        setCarts((prev) => ({
+            ...prev,
+            [userEmail]: updateItems(prev[userEmail] || [])
+        }));
+    };
+
+    // Save all carts whenever they change
     useEffect(() => {
-        localStorage.setItem("cart", JSON.stringify(cartItems));
-    }, [cartItems]);
+        localStorage.setItem("carts", JSON.stringify(carts));
+    }, [carts]);
+
+    const clearCart = () => {
+        setCartItems(() => []);
+    };
 
     // Add product to cart
     const addToCart = (product) => {
