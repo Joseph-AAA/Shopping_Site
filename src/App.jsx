@@ -15,12 +15,14 @@ import Navbar from "./components/Navbar/Navbar"
 import Footer from "./components/Footer/Footer"
 import Hero from "./components/Hero/Hero";
 import ProtectedRoute from "./components/protectedRoute/ProtectedRoute"
+import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
 
 
 
 const App = () => {
   return (
     <div className="app">
+       <ScrollToTop />
        <Navbar />
    
        <main className="app-main">
