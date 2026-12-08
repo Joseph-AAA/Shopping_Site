@@ -25,7 +25,7 @@ const Menu = ({handleCloseMenu,openMenu}) => {
               }
 
               {
-                auth.isAuthenticated ? <div onClick={() => { logout(); handleCloseMenu(); }}> Logout </div> : <>
+                auth.isAuthenticated ? <button type="button" className="link-con menu-logout" onClick={() => { logout(); handleCloseMenu(); }}>Logout</button> : <>
                           
                                                               <NavLink onClick={handleCloseMenu} className="link-con" to="/signin">
                                                                   Sign In

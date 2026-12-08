@@ -57,6 +57,22 @@
   text-align: left;
   background-color: var(--background);
 }
+/* Logout looks the same as the other menu links */
+.menu-links-con .menu-logout {
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+.menu-links-con .menu-logout:hover {
+  color: var(--primary-hover);
+}
+/* Line up the theme button with the menu text */
+.menu-links-con .theme-toggle-btn {
+  margin-left: 16px;
+  justify-content: center;
+}
 .menu-links-con .theme-btn {
   color: var(--text-secondary);
   font-weight: 100;
