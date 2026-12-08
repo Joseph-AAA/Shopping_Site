@@ -1,8 +1,8 @@
 .auth-section {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  padding: 80px 24px;
+  padding: 32px 24px 80px;
   min-height: 70vh;
 }
 .auth-card {
