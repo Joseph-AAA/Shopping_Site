@@ -148,7 +148,7 @@ function SignUp() {
 
           <label>
             <div className="error_label-box">
-              <span>Confrim Password</span>
+              <span>Confirm Password</span>
               {(touched.confirm || submitted) && !input.confirm ?  <span className="error-message">This Field Is Required</span>  :
                 input.confirm && !passwordMatch  && <span className="error-message">Passwords do not match.</span> 
               }

@@ -156,8 +156,8 @@
     align-items: center;
     justify-content: center;
   }
-  .btn-ghost,
-  .btn-primary {
+  .nav-actions .btn-ghost,
+  .nav-actions .btn-primary {
     display: none;
   }
 }
